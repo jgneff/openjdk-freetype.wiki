@@ -33,7 +33,7 @@ After the fix, OpenJFX sets the default LCD filter with `FT_Library_SetLcdFilter
 
 When the ClearType methods are disabled, the function to set the filter returns the error `FT_Err_Unimplemented_Feature` (7), so OpenJFX reverts to grayscale anti-aliasing. Notice that we are worse off in two of the tests: we used to have the new Harmony subpixel rendering in FreeType 2.8.1 and later, but now we have just grayscale anti-aliasing. We could change OpenJFX to ignore the return code and get the Harmony rendering again in these two tests, at the expense of having minor color fringes in the earlier versions of FreeType (the mystery mix). On the other hand, FreeType 2.8.1 started showing up in systems only this year, and the [Microsoft ClearType patents](http://david.freetype.org/cleartype-patents.html "ClearType Patents, FreeType and the Unix Desktop: an explanation") should expire soon anyway, on October 7, 2019. It might make sense just to wait and see what changes are made to FreeType when the patents expire.
 
-## Screenshots
+## Details
 
 The following images show details from the screenshots taken in each of the 28 tests, scaled by 800 percent, going down the ClearType columns in order starting with the first table.
 

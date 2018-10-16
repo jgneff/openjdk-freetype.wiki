@@ -28,15 +28,15 @@ The OpenJDK does not set the FreeType LCD filter, so there are severe color frin
 
 After changing the OpenJDK to set the default LCD filter, there is no version of the FreeType library that shows the severe color fringes. Note that Fedora Workstation 28 includes FreeType 2.8.0 with the ClearType methods disabled, so it displays grayscale anti-aliasing for the OpenJDK whether it sets the LCD filter or not. (FreeType 2.8.0 does not include Harmony.)
 
-## Screenshots
+## Details
 
 The following images show details from the screenshots taken in each of the 28 tests, scaled by 800 percent, going down the ClearType columns in order starting with the first table.
 
 ### Before the Fix
 
-The first five images have grayscale anti-aliasing, while the last two image are the FreeType Harmony subpixel rendering, equal in quality to ClearType.
-
 #### ClearType Methods Disabled
+
+The first five images have grayscale anti-aliasing, while the last two image are the FreeType Harmony subpixel rendering, equal in quality to ClearType.
 
 | Before the Fix, ClearType Off |
 |:-----------------------------:|
@@ -118,4 +118,46 @@ The function to set the filter, `FT_Library_SetLcdFilter`, returns success (0), 
 | ![](images/fontdemo/zoom-TTF-lcddefault-enabled-libfreetype.so.6.15.0.png) |
 | FreeType 2.8.1: ClearType - default filter |
 | ![](images/fontdemo/zoom-TTF-lcddefault-enabled-libfreetype.so.6.16.1.png) |
+| FreeType 2.9.1: ClearType - default filter |
+
+## Screenshots
+
+The images below are screenshots of the full application window at normal scale showing after the fix, with and without ClearType methods enabled.
+
+### ClearType Methods Disabled
+
+| After the Fix, ClearType Off |
+|:----------------------------:|
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.3.16.png) |
+| FreeType 2.3.5: Grayscale |
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.3.22.png) |
+| FreeType 2.3.11: Grayscale |
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.8.0.png) |
+| FreeType 2.4.8: Grayscale |
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.11.1.png) |
+| FreeType 2.5.2: Grayscale |
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.12.1.png) |
+| FreeType 2.6.1: Grayscale |
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.15.0.png) |
+| FreeType 2.8.1: Harmony |
+| ![](images/fontdemo/lcddefault-default-libfreetype.so.6.16.1.png) |
+| FreeType 2.9.1: Harmony |
+
+### ClearType Methods Enabled
+
+| After the Fix, ClearType On |
+|:---------------------------:|
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.3.16.png) |
+| FreeType 2.3.5: ClearType - default filter |
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.3.22.png) |
+| FreeType 2.3.11: ClearType - default filter |
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.8.0.png) |
+| FreeType 2.4.8: ClearType - default filter |
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.11.1.png) |
+| FreeType 2.5.2: ClearType - default filter |
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.12.1.png) |
+| FreeType 2.6.1: ClearType - default filter |
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.15.0.png) |
+| FreeType 2.8.1: ClearType - default filter |
+| ![](images/fontdemo/lcddefault-enabled-libfreetype.so.6.16.1.png) |
 | FreeType 2.9.1: ClearType - default filter |
