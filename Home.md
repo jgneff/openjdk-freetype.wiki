@@ -7,3 +7,5 @@ This Wiki contains the following pages:
 [OpenJDK FreeType Tests](OpenJDK-FreeType-Tests): the test results of running the FontDemo Java Swing application with 14 builds of the FreeType library and two builds of OpenJDK 12.
 
 [OpenJFX FreeType Tests](OpenJFX-FreeType-Tests): the corresponding test results of running the Ensemble8 JavaFX demo application against the same 14 builds of the FreeType Library and two builds of OpenJFX 12.
+
+Clone this Wiki for a local copy of all screenshot images and log files created during the JDK and JavaFX tests.
