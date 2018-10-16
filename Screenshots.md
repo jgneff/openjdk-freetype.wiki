@@ -1,4 +1,12 @@
-If the FreeType client fails to set the LCD filter when the ClearType methods are enabled, we get severe color fringes in the rendered text. If the client sets the default LCD filter when the ClearType methods are enabled, we get ClearType-style subpixel rendering with a filter applied to remove the color fringes. In FreeType version 2.8.1 and later when the ClearType methods are disabled, we get the new *Harmony* subpixel rendering, equal in quality to ClearType but with no requirement for the application to set the LCD filter.
+When the ClearType methods are enabled, we get:
+
+* severe color fringes when the FreeType client fails to set the LCD filter, or
+* ClearType-style subpixel rendering with a color filter applied when the client sets the default LCD filter.
+
+When the ClearType methods are disabled, we get:
+
+* grayscale anti-aliasing in FreeType 2.8.0 and earlier, or
+* *Harmony* subpixel rendering in FreeType 2.8.1 and later, equal in quality to ClearType but with no requirement for the client to set an LCD filter.
 
 | ClearType Enabled, No Filter | ClearType Enabled, Default Filter |
 |:----------------------------:|:---------------------------------:|
@@ -11,7 +19,7 @@ If the FreeType client fails to set the LCD filter when the ClearType methods ar
 | FreeType 2.8.1 Harmony rendering (filter ignored) |
 
 | Details Scaled by 800 Percent |
-|:----------------------------:|
+|:-----------------------------:|
 | ![Detail of text rendered without an LCD filter.](images/zoom-TTF-01-system-lcdnone.png) |
 | **ClearType Enabled, No Filter:** ClearType-style rendering with severe color fringes |
 | ![Detail of text rendered without an LCD filter.](images/zoom-TTF-02-system-lcddefault.png) |

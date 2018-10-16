@@ -22,7 +22,7 @@ The problem originates in decisions made by the developers of FreeType, Debian, 
 
 * In **2007**, FreeType 2.3.0 added a compiler configuration macro to the file `ftoption.h` named `FT_CONFIG_OPTION_SUBPIXEL_RENDERING`. If defined, the FreeType library includes patented ClearType techniques in its subpixel rendering.
 
-    But there’s a catch. When the ClearType methods are enabled, the subpixel rendering is not filtered, which results in severe color fringes. Clients of the FreeType library must make an explicit call to the function `FT_Library_SetLcdFilter` to apply color filtering. The filter was disabled by default, explained one of its authors, “to avoid major surprises to existing clients, including libXft and Cairo which already perform some wacky color filtering on top of FreeType.” 
+    But there’s a catch. When the ClearType methods are enabled, the subpixel rendering is not filtered, which results in severe color fringes. Clients of the FreeType library must make an explicit call to the function `FT_Library_SetLcdFilter` to apply color filtering. The filter was disabled by default, explained one of its authors, “to avoid major surprises to existing clients, including libXft and Cairo which already perform some wacky color filtering on top of FreeType.”
 
 * In **2009**, Debian created a patch to FreeType 2.3.9, named `enable-subpixel-rendering.patch`, that defines the macro and enables ClearType-style rendering. The change log states, “This is considered no more or less evil than the bytecode interpreter which we also enable.” Ubuntu, based on Debian, applies the patch as well. Fedora created the same patch in 2007, named `freetype-2.3.0-enable-spr.patch`, but does not apply the patch by default.
 
@@ -54,11 +54,11 @@ There are alternatives to setting the filter:
 To demonstrate the problem, I built four versions of the JDK from the latest OpenJDK sources. I built a version that uses the system FreeType library and another that uses the bundled FreeType library. Then I changed the OpenJDK code to set the default LCD filter and built the two versions again.
 
 | OpenJDK     | lcdnone                | lcddefault                |
-|:-----------:|:----------------------:|:-------------------------:|
+| ----------- | ---------------------- | ------------------------- |
 | **system**  | jdk-12-system-lcdnone  | jdk-12-system-lcddefault  |
 | **bundled** | jdk-12-bundled-lcdnone | jdk-12-bundled-lcddefault |
 
-The system library is FreeType 2.8.1 in Ubuntu 18.04.1 LTS, which has the Debian patch applied (ClearType methods enabled), while the bundled library is FreeType 2.9.1 in OpenJDK 12, which uses the library default (ClearType methods disabled). I wrote a simple Java Swing application called [FontDemo](https://github.com/jgneff/openjdk-freetype/blob/master/src/org/status6/FontDemo.java) that displays two text areas with the [Source Code Pro](https://github.com/adobe-fonts/source-code-pro "Monospaced font family for user interface and coding environments") font in TTF and OTF formats (the latest non-variable download). The results are shown below.
+The system library is FreeType 2.8.1 in Ubuntu 18.04.1 LTS, which has the Debian patch applied (ClearType methods enabled), while the bundled library is FreeType 2.9.1 in OpenJDK 12, which uses the library default (ClearType methods disabled). I wrote a simple Java Swing application called [FontDemo](https://github.com/jgneff/openjdk-freetype/blob/master/src/org/status6/FontDemo.java "FontDemo.java") that displays two text areas with the [Source Code Pro](https://github.com/adobe-fonts/source-code-pro "Monospaced font family for user interface and coding environments") font in TTF and OTF formats (the latest non-variable download). The results are shown below.
 
 #### System FreeType Library
 
@@ -82,7 +82,7 @@ The color fringes are more visible in the images below, cropped from the TrueTyp
 
 In this case, setting the LCD filter does nothing. The screenshots below show the FreeType Harmony rendering without setting the LCD filter on the left (lcdnone), and after adding the change to set the filter on the right (lcddefault). The ClearType configuration macro is not defined in the OpenJDK build of FreeType, so the function to set the filter returns `FT_Err_Unimplemented_Feature` (7) when called and does nothing.
 
-The two images are **identical**. 
+The two images are **identical**.
 
 | ![Text rendered without an LCD filter. Screenshot.](images/03-bundled-lcdnone.png) | ![Text rendered with the default LCD filter. Screenshot.](images/04-bundled-lcddefault.png) |
 |:-------------------------:|:---------------------------:|
@@ -131,9 +131,9 @@ For background information on LCD filters see [Section 2.2.1](http://rastertrage
 
 ### Full Test Results
 
-The results of 28 tests using seven versions of FreeType, with and without the ClearType methods enabled, and two builds of OpenJDK, with and without setting the LCD filter, are found on the Wiki page [OpenJDK FreeType Tests](https://github.com/jgneff/openjdk-freetype/wiki/OpenJDK-FreeType-Tests).
+The results of 28 tests using seven versions of FreeType, with and without the ClearType methods enabled, and two builds of the latest JDK, with and without setting the LCD filter, are found on the Wiki page [OpenJDK FreeType Tests](https://github.com/jgneff/openjdk-freetype/wiki/OpenJDK-FreeType-Tests).
 
-For the results of the corresponding tests with the latest OpenJFX, see the Wiki page [OpenJFX FreeType Tests](https://github.com/jgneff/openjdk-freetype/wiki/OpenJFX-FreeType-Tests).
+For the results of the corresponding tests with the latest JavaFX, see the Wiki page [OpenJFX FreeType Tests](https://github.com/jgneff/openjdk-freetype/wiki/OpenJFX-FreeType-Tests).
 
 ### The Macro
 
