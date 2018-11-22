@@ -1,5 +1,3 @@
-# Introduction
-
 This repository is a NetBeans project for comparing the text rendering of various builds of OpenJDK and FreeType. The project contains a simple Java Swing application called [FontDemo](https://github.com/jgneff/openjdk-freetype/blob/master/src/org/status6/FontDemo.java "FontDemo.java") that displays two text areas with the [Source Code Pro](https://github.com/adobe-fonts/source-code-pro "Monospaced font family for user interface and coding environments") font in TTF and OTF formats (the latest non-variable download). The goal of this repository was to report the severe color fringes in text rendered by OpenJDK on Ubuntu, and the problem is now tracked in the JDK Bug System by [JDK-8212071](https://bugs.openjdk.java.net/browse/JDK-8212071 "Need to set the FreeType LCD Filter to reduce fringing.").
 
 ## Prerequisites
